@@ -1,5 +1,12 @@
 # mojo-dotenv Roadmap
 
+## Mojo Forge baseline (shipped 2026-12-31)
+- Package line **0.10.0** on Mojo Forge; Mojo **1.3.x**.
+- Primary install: `pixi add mojo-dotenv` (Forge channel last).
+- Feature backlog: README **Roadmap** and [docs/planning/PLAN.md](docs/planning/PLAN.md).
+
+---
+
 ## Package Distribution
 
 ### ✅ Using `noarch: generic`

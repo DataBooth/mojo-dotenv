@@ -4,7 +4,7 @@ A modern `.env` file parser and loader for Mojo, compatible with Mojo 2025/2026.
 
 [![CodeQL](https://github.com/DataBooth/mojo-dotenv/workflows/CodeQL/badge.svg)](https://github.com/DataBooth/mojo-dotenv/actions/workflows/codeql.yml)
 
-> **Status:** ✅ **Production-ready** - Advanced features, near-100% python-dotenv compatibility
+> **Status:** ✅ **Production-ready** · **Forge package `0.10.0`** (Mojo 1.3) — near-100% python-dotenv compatibility
 
 ## Overview
 
@@ -54,35 +54,31 @@ This project was inspired by [mojoenv](https://github.com/itsdevcoffee/mojoenv) 
 - [x] 98%+ compatibility with python-dotenv
 - [x] Comprehensive test suite (49 tests across 11 test files)
 
-### Planned (v0.3.0+)
-- [ ] Multiple .env files with precedence
-- [ ] Stream input support
-- [ ] Custom encoding options
-
-See [docs/planning/PLAN.md](docs/planning/PLAN.md) for detailed roadmap.
+### Planned (see Roadmap)
+- Multiple `.env` files with precedence, stream input, encoding options — tracked under **Roadmap** below.
 
 ## Installation
 
 Choose the installation method that best fits your workflow:
 
-### Option 1: pixi (Recommended - Coming Soon)
+### Option 1: pixi / Mojo Forge (recommended)
 
-Easiest method using the official modular-community channel.
-
-```bash
-# Add modular-community channel to your pixi.toml
-[project]
+```toml
+# pixi.toml
+[workspace]
 channels = [
-  "conda-forge",
   "https://conda.modular.com/max",
-  "https://repo.prefix.dev/modular-community"
+  "conda-forge",
+  "https://forge.mojolang.org",  # last on purpose
 ]
-
-# Install mojo-dotenv
-pixi add mojo-dotenv
 ```
 
-> **Status**: [PR #192](https://github.com/modular/modular-community/pull/192) in review. Once merged, this will be the preferred installation method.
+```bash
+pixi add mojo-dotenv
+# from dotenv import dotenv_values, load_dotenv, find_dotenv
+```
+
+Requires Mojo `>=1.3.0,<1.4.0`. Package: [mojo-dotenv on Forge](https://prefix.dev/channels/mojo-forge/packages/mojo-dotenv).
 
 ### Option 2: Git Submodule
 
@@ -293,7 +289,7 @@ mojo-dotenv/
 ## Development
 
 ### Prerequisites
-- Mojo 2025/2026 (via pixi)
+- Mojo 1.3.x (via pixi; `>=1.3.0,<1.4.0`)
 - Python 3.10+ (for testing against python-dotenv)
 
 ### Setup
@@ -324,6 +320,31 @@ pixi run example-simple
 - [docs/RESEARCH.md](docs/RESEARCH.md) - python-dotenv API analysis and testing
 - [docs/MOJOENV_COMPATIBILITY_ANALYSIS.md](docs/MOJOENV_COMPATIBILITY_ANALYSIS.md) - mojoenv compatibility findings
 
+## Roadmap
+
+**Shipped baseline — package line `0.10.0` (Mojo 1.3 + Mojo Forge):** install with `pixi add mojo-dotenv` from [`https://forge.mojolang.org`](https://forge.mojolang.org) (list the Forge channel **last**). Import as `dotenv`.
+- Public API: `dotenv_values`, `load_dotenv`, `find_dotenv`.
+- Longer plan notes: [docs/planning/PLAN.md](docs/planning/PLAN.md), [ROADMAP.md](ROADMAP.md).
+
+### Near term
+- Multiple `.env` files with clear precedence rules.
+- Stream / file-like input support where Mojo I/O makes it natural.
+- Encoding options if real-world files need them.
+- Document explicitly: `dotenv_values` does **not** mutate process env; only `load_dotenv` does (and `override` controls clobbering).
+
+### Later
+- Deeper edge-case parity with python-dotenv as reports arrive (finder paths, export quirks, expansion corner cases).
+- Optional CI smoke that installs from live Forge after tags.
+
+### Quiet-path notes
+- Keep the public surface small and stable; prefer tests over large doc-only churn.
+
+### Maintenance (shared family practice)
+- Keep Mojo `>=1.3.0,<1.4.0` and Pixi **≥ 0.87** for local/CI Forge builds (build-api v7).
+- Prefer `actions/checkout@v5` in GitHub workflows.
+- Release ritual: merge packaging to default branch → bind trusted publisher to `publish-forge.yml` → tag **only** from `origin/main` (tag must match `workspace.version`).
+- After each tag, smoke-test a **live** Forge install (not only `file://`).
+- Dual-publish to modular-community only if existing consumers still need it; Forge is the primary channel.
 ## Contributing
 
 Contributions welcome! This is an open-source project (Apache 2.0 License).
@@ -364,17 +385,5 @@ Apache 2.0 License - See [LICENSE](LICENSE) for details.
 - [Mojo Documentation](https://docs.modular.com/mojo/)
 
 
-## Install from Mojo Forge
+<!-- Forge install documented under Installation Option 1 -->
 
-```toml
-channels = [
-  "https://conda.modular.com/max",
-  "conda-forge",
-  "https://forge.mojolang.org",
-]
-```
-
-```bash
-pixi add mojo-dotenv
-# from dotenv import dotenv_values, load_dotenv, find_dotenv
-```
