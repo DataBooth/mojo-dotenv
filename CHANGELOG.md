@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Overview
+Mojo **1.3.0** and first **Mojo Forge** release (version line aligned with mojo-toml / mojo-ini).
+
+### Changed
+- Mojo pin `>=1.3.0,<1.4.0`; package version **0.10.0**.
+
+### Added
+- Forge packaging (`pixi-build-mojo`, import `dotenv`, source format).
+- `publish-forge.yml` and `scripts/publish_local.sh`.
+
+
+
 ### Changed
 - Migrated workspace/runtime dependencies and recipe compiler pins to Mojo `1.0.0`.
 - Updated source/tests/examples/packaging from legacy `fn` syntax and older imports to Mojo 1.0-compatible forms (`def`, `std.pathlib`, `std.os`, `std.python`).

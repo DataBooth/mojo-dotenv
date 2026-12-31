@@ -39,7 +39,7 @@ def find_dotenv(filename: String = ".env", raise_error_if_not_found: Bool = Fals
 
     # Search upward until we find the file or reach root
     var max_levels = 20  # Reasonable limit to prevent infinite loops
-    for level in range(max_levels):
+    for _ in range(max_levels):
         var candidate = current / filename
 
         if candidate.exists():

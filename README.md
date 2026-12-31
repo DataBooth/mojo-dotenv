@@ -362,3 +362,19 @@ Apache 2.0 License - See [LICENSE](LICENSE) for details.
 - [GitHub Repository](https://github.com/databooth/mojo-dotenv)
 - [Project Plan](docs/planning/PLAN.md)
 - [Mojo Documentation](https://docs.modular.com/mojo/)
+
+
+## Install from Mojo Forge
+
+```toml
+channels = [
+  "https://conda.modular.com/max",
+  "conda-forge",
+  "https://forge.mojolang.org",
+]
+```
+
+```bash
+pixi add mojo-dotenv
+# from dotenv import dotenv_values, load_dotenv, find_dotenv
+```
