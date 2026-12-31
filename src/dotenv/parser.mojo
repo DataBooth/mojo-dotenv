@@ -183,14 +183,7 @@ def expand_variables(value: String, env_dict: Dict[String, String]) raises -> St
 
 
 def process_escapes(value: String) -> String:
-    """Process escape sequences in a string.
-
-    Handles:
-    - \n -> newline
-    - \t -> tab
-    - \\ -> backslash
-    - \" -> double quote
-    - \' -> single quote
+    """Process escape sequences such as newline, tab, and quotes.
 
     Args:
         value: String potentially containing escape sequences.
