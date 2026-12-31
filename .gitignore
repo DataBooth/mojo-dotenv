@@ -64,3 +64,7 @@ htmlcov/
 .pixi/*
 !.pixi/config.toml
 output/
+
+# Local Forge validation
+.tmp-forge-channel/
+.tmp-consumer/

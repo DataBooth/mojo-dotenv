@@ -1,4 +1,5 @@
-"""Test Phase 3+ features: find_dotenv, inline comments, verbose, keys without ="""
+"""Test Phase 3+ features: find_dotenv, inline comments, verbose, keys without ="".
+
 
 from std.testing import assert_equal, assert_true
 from dotenv import dotenv_values, find_dotenv

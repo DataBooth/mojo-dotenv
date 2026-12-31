@@ -1,18 +1,51 @@
 [workspace]
 authors = ["Michael Booth <michael@databooth.com.au>"]
-channels = ["conda-forge", "https://conda.modular.com/max"]
+# Mojo Forge comes last: it can shadow unrelated conda-forge names.
+channels = [
+    "https://conda.modular.com/max",
+    "conda-forge",
+    "https://forge.mojolang.org",
+]
+description = "Modern .env file parser and loader for Mojo with python-dotenv compatibility."
+license = "Apache-2.0"
 name = "mojo-dotenv"
-platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
-version = "0.9.1"
+platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
+preview = ["pixi-build"]
+readme = "README.md"
+version = "0.10.0"
+
+# Conda/Forge name: mojo-dotenv  |  Mojo import name: dotenv
+[package]
+name = "mojo-dotenv"
+version = { workspace = true }
+description = { workspace = true }
+license = { workspace = true }
+license-file = "LICENSE"
+readme = { workspace = true }
+homepage = "https://github.com/DataBooth/mojo-dotenv"
+repository = "https://github.com/DataBooth/mojo-dotenv"
+documentation = "https://github.com/DataBooth/mojo-dotenv#readme"
+
+[package.build]
+backend = { name = "pixi-build-mojo", version = "0.3.*", channels = [
+    "https://prefix.dev/pixi-build-backends",
+    "conda-forge",
+] }
+
+[package.build.config.pkg]
+name = "dotenv"
+path = "src/dotenv"
+format = "source"
+
+[package.run-dependencies]
+mojo-compiler = ">=1.3.0,<1.4.0"
 
 [activation]
 env = { MOJO_PATH = "$PIXI_PROJECT_ROOT/src" }
 
 [tasks]
-# Development tasks
 mojo-version = "mojo --version"
 
-# Individual tests (for quick iteration)
 test-basic = "mojo -I src tests/test_basic.mojo"
 test-escapes = "mojo -I src tests/test_escapes.mojo"
 test-export = "mojo -I src tests/test_export.mojo"
@@ -24,38 +57,29 @@ test-override = "mojo -I src tests/test_override.mojo"
 test-helpers = "mojo -I src tests/test_helpers.mojo"
 test-compat = "mojo -I src tests/test_python_compat.mojo"
 test-missing = "mojo -I src tests/test_missing_files.mojo"
-
-# Test tasks
-# Run all tests (auto-discovers tests/test_*.mojo via scripts/run_tests.py)
 test-all = "python scripts/run_tests.py"
 
-# Build tasks
-build-package = "mkdir -p dist && mojo package src/dotenv -o dist/dotenv.mojopkg"
-clean = "rm -rf dist __pycache__ .pytest_cache dotenv.mojopkg"
+build-package = "mkdir -p dist && mojo precompile src/dotenv -o dist/dotenv.mojoc"
+precompile-package = "mkdir -p dist && mojo precompile src/dotenv -o dist/dotenv.mojoc"
+clean = "rm -rf dist __pycache__ .pytest_cache dotenv.mojopkg dotenv.mojoc"
 
-# Distribution tasks
+publish-local = "bash scripts/publish_local.sh"
+
 submit-modular-community = "bash scripts/submit-to-modular-community.sh"
-
-# Example tasks
 examples-all = "python scripts/run_examples.py"
 
-# Code quality tasks
 prek = "prek run --all-files"
 prek-install = "prek install -f"
 
-# Validation tasks
 check-mojoenv = "cd ../mojoenv && mojo main.mojo"
-
-# Release / validation tasks
 validate-recipe = "./scripts/validate-recipe.sh packaging/recipe.yaml"
 pre-submit = "python scripts/pre_submit_checklist.py"
 pre-submit-modular-community = "python scripts/pre_submit_checklist.py"
-
-# External integration tasks
 clone-modular-community = "mkdir -p ~/code/github/external && cd ~/code/github/external && git clone https://github.com/modular-community/modular-community.git || (cd modular-community && git pull)"
+format = "mojo format src tests examples"
 
 [dependencies]
-mojo = "==1.0.0"
+mojo = ">=1.3.0,<1.4.0"
 python = ">=3.11,<4"
 python-dotenv = ">=1.2.1,<2"
 prek = ">=0.4.5,<1"

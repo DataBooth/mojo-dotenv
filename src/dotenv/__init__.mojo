@@ -1,4 +1,4 @@
-"""mojo-dotenv: .env file parsing for Mojo.
+"""Mojo-dotenv: .env file parsing for Mojo.
 
 A modern implementation of .env file parsing for Mojo, compatible with python-dotenv.
 """
